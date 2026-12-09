@@ -1,11 +1,19 @@
 package com.example.ucp2.modeldata
 
+import com.google.gson.annotations.SerializedName
+
+// Semua field dibuat nullable karena backend bisa mengirim null (misalnya deskripsi kosong)
 data class DataKatalog(
     val id: Int? = null,
-    val nama: String,
-    val jenis: String,
-    val harga: Int,
-    val deskripsi: String
+    val nama: String? = null,
+    val jenis: String? = null,
+    val harga: Int? = null,
+    // Toleran terhadap beberapa kemungkinan nama field dari backend
+    @SerializedName(
+        value = "deskripsi",
+        alternate = ["description", "keterangan", "desc", "deskripsi_hewan", "detail"]
+    )
+    val deskripsi: String? = null
 )
 
 data class LoginRequest(val email: String, val password: String)

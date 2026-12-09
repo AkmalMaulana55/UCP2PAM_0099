@@ -23,10 +23,10 @@ fun DetailKatalog.toDataKatalog(): DataKatalog = DataKatalog(
 
 fun DataKatalog.toDetailKatalog(): DetailKatalog = DetailKatalog(
     id = id ?: 0,
-    nama = nama,
-    jenis = jenis,
-    harga = harga.toString(),
-    deskripsi = deskripsi
+    nama = nama.orEmpty(),
+    jenis = jenis.orEmpty(),
+    harga = harga?.toString() ?: "",
+    deskripsi = deskripsi.orEmpty()
 )
 
 fun DataKatalog.toUIStateKatalog(isEntryValid: Boolean = false): UIStateKatalog =

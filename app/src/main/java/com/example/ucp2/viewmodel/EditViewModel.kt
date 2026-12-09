@@ -10,6 +10,7 @@ import com.example.ucp2.modeldata.*
 import com.example.ucp2.repositori.RepositoryKatalog
 import com.example.ucp2.repositori.pesanError
 import kotlinx.coroutines.launch
+import java.io.IOException
 
 class EditViewModel(
     savedStateHandle: SavedStateHandle,
@@ -42,8 +43,10 @@ class EditViewModel(
                 } else {
                     pesanError = pesanError(res.code())
                 }
-            } catch (e: Exception) {
+            } catch (e: IOException) {
                 pesanError = "Tidak dapat terhubung ke server"
+            } catch (e: Exception) {
+                pesanError = "Gagal memuat data"
             }
         }
     }
